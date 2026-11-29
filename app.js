@@ -131,11 +131,12 @@ function suggest(ex, w) {
   const miss = atW.some(x => num(x.r) < rmin);
   if (w === P.deloadWeek) return { w: lw, why: "deload" };
   if (L.s.week === P.deloadWeek) return { w: lw, why: "same", rmax: planReps(ex, w)[1] };
+  if (hit && ex.type === "assist" && lw <= 0) return { w: 0, why: "bwmax" };
   if (hit) return { w: ex.type === "assist" ? Math.max(0, lw - ex.inc) : lw + ex.inc, why: "up", from: lw };
   return { w: lw, why: miss ? "miss" : "same", rmax };
 }
 function dayOf(id) { return P.days.find(d => d.id === id); }
-function weekSessions(w) { return finished().filter(s => s.week === w && (!S.settings.startDate || s.startedAt >= parseISO(S.settings.startDate).getTime())); }
+function weekSessions(w) { return finished().filter(s => s.week === w && (s.cycle || 1) === P.cycle && (!S.settings.startDate || s.startedAt >= parseISO(S.settings.startDate).getTime())); }
 
 /* ---------- workout actions ---------- */
 function startWorkout(dayId) {
@@ -150,7 +151,7 @@ function startWorkout(dayId) {
     const n = planSets(ex, w), sg = suggest(ex, w);
     entries[id] = { note: "", sets: Array.from({ length: n }, () => ({ w: sg ? sg.w : "", r: "", done: false })) };
   });
-  S.active = { id: uid(), dayId, week: w, startedAt: Date.now(), entries };
+  S.active = { id: uid(), dayId, week: w, cycle: P.cycle, startedAt: Date.now(), entries };
   view = "workout"; save(); render(); window.scrollTo(0, 0);
 }
 function toggleSet(exId, i) {
@@ -275,7 +276,7 @@ function vToday() {
   const doneW = weekSessions(w).map(s => s.dayId);
   let h = `<div class="row"><h1 class="sp">Full Body</h1><span class="pill">Цикл ${P.cycle}</span></div>
     <div class="mut sm">Тиждень ${w} з ${P.weeks}${w === P.deloadWeek ? " · розвантаження" : ""} · <span id="sync" class="sync">${syncText()}</span></div>${weekBar()}`;
-  if (cycleOver()) h += `<div class="banner warn">Цикл 1 завершено. Попроси Claude додати цикл 2: дані з історії збережуться.</div>`;
+  if (cycleOver()) h += `<div class="banner warn">Цикл ${P.cycle} завершено. Попроси Claude додати наступний цикл: дані з історії збережуться.</div>`;
   else if (w === P.deloadWeek) h += `<div class="banner warn"><b>Розвантажувальний тиждень.</b> Вдвічі менше підходів, ваги як минулого тижня. Мета: відновитися перед наступним циклом.</div>`;
   if (S.active) {
     const d = dayOf(S.active.dayId);
@@ -309,25 +310,32 @@ function sugLine(ex, w) {
     if (ex.id === "nordic") return `<div class="sug">Ціль: ${planTxt(ex, w)}, опускання 3-5 с. ${w <= 2 ? "Перші 2 тижні менше обсягу: Nordic дає сильну крепатуру." : ""}</div>`;
     return "";
   }
-  const u = ex.type === "assist" ? "кг асисту" : ex.perHand ? "кг у кожній руці" : "кг";
+  const u = ex.type === "assist" ? "кг асисту" : ex.perHand ? "кг у кожній руці" : ex.bar ? "кг разом" : "кг";
   const st = ex.stack ? " (або найближча плитка)" : "";
-  if (sg.why === "start") return `<div class="sug">Стартова вага: <b>${fmt(sg.w)} ${u}</b>${st}. Орієнтир для ${S.settings.heightCm} см / ${S.settings.weightKg} кг: якщо лишається більше 3 повторів у запасі, додай.</div>`;
+  if (sg.why === "start") {
+    if (ex.type === "assist" && !sg.w) return `<div class="sug">Без асисту: впиши <b>0</b>. Якщо виходить менше ${planReps(ex, w)[0]} повторів, постав противагу.</div>`;
+    return `<div class="sug">Стартова вага: <b>${fmt(sg.w)} ${u}</b>${st}. Якщо лишається більше 3 повторів у запасі, додай.</div>`;
+  }
   if (sg.why === "up") return `<div class="sug up">Минулого разу всі підходи на максимум повторів. Сьогодні: <b>${fmt(sg.w)} ${u}</b> (${ex.type === "assist" ? "−" : "+"}${fmt(ex.inc)})${st}.</div>`;
+  if (sg.why === "bwmax") return `<div class="sug up">Минулого разу все без асисту на максимум повторів. Час додавати обтяження (пояс або гантеля між стоп): скажи Claude, щоб додав рядок.</div>`;
   if (sg.why === "deload") return `<div class="sug">Розвантаження: <b>${fmt(sg.w)} ${u}</b>, вдвічі менше підходів, без відмови.</div>`;
   if (sg.why === "miss") return `<div class="sug">Минулого разу не вийшов мінімум повторів. Лиши <b>${fmt(sg.w)} ${u}</b> і добери повтори.</div>`;
   return `<div class="sug">Сьогодні: <b>${fmt(sg.w)} ${u}</b>. Коли в усіх підходах буде ${sg.rmax}, вага зросте.</div>`;
 }
 function warmupLine(ex, w) {
-  if (!ex.warmup) return "";
-  const sg = suggest(ex, w); if (!sg) return "";
-  const W = sg.w, r = v => Math.round(v / 2.5) * 2.5;
-  const steps = [[20, 10], [r(W * 0.5), 5], [r(W * 0.7), 3], [r(W * 0.85), 2]].filter((s, i, a) => s[0] >= 20 && s[0] < W && (i === 0 || s[0] > a[i - 1][0]));
-  return `<div class="warmup">Розминка: ${steps.map(s => `${fmt(s[0])}×${s[1]}`).join(" → ")}${plates(W)}</div>`;
+  if (!ex.bar) return "";
+  const sg = suggest(ex, w); if (!sg || !isFinite(sg.w)) return "";
+  const W = sg.w, B = ex.bar;
+  const r = v => Math.max(B, B + Math.round((v - B) / 5) * 5);
+  const pl = `Диски для ${fmt(W)} кг (${ex.id === "legpress" ? "платформа" : "гриф"} ${fmt(B)})${plates(W, B)}`;
+  if (!ex.warmup) return `<div class="warmup">${pl}</div>`;
+  const steps = [[B, 10], [r(W * 0.5), 5], [r(W * 0.7), 3], [r(W * 0.85), 2]].filter((s, i, a) => s[0] < W && (i === 0 || s[0] > a[i - 1][0]));
+  return `<div class="warmup">Розминка: ${steps.map(s => `${fmt(s[0])}×${s[1]}`).join(" → ")}<br>${pl}</div>`;
 }
-function plates(W) {
-  let side = (W - 20) / 2; if (side <= 0) return " · лише гриф";
+function plates(W, B) {
+  let side = (W - B) / 2; if (side <= 0.01) return ": без дисків";
   const out = []; [25, 20, 15, 10, 5, 2.5, 1.25].forEach(p => { while (side >= p - 1e-9) { out.push(p); side -= p; } });
-  return ` · на бік: ${out.map(fmt).join(" + ")}`;
+  return `: на кожен бік ${out.map(fmt).join(" + ")}`;
 }
 function exCard(id) {
   const ex = EX[id], a = S.active, e = a.entries[id], w = a.week;
@@ -483,7 +491,7 @@ function vSettings() {
   <h2>Скидання</h2><div class="card">${ui.confirmReset
     ? `<div class="sm" style="margin-bottom:10px">Видалити всю історію і налаштування? Це не можна скасувати.</div><div class="row"><button class="btn sm" data-act="resetno">Ні</button><button class="btn sm bad" data-act="resetyes">Так, видалити</button></div>`
     : `<button class="btn sm bad" data-act="reset">Скинути всі дані</button>`}</div>
-  <div class="mut xs" style="margin:16px 0">Цикл ${P.cycle}: тижні 1-4 робочі, 5-й розвантажувальний. Стартові ваги розраховані для ${esc(st.heightCm)} см / ${esc(fmt(st.weightKg))} кг і жиму 55 кг × 8.</div>`;
+  <div class="mut xs" style="margin:16px 0">Цикл ${P.cycle}: тижні 1-4 робочі, 5-й розвантажувальний. Усі ваги для штанги, Сміта і жиму ногами вказані разом із грифом або платформою (гриф 20 кг, Сміт 11,3 кг, жим ногами 75,7 кг).</div>`;
 }
 
 function render() {
@@ -603,6 +611,11 @@ async function importData() {
 /* ---------- boot ---------- */
 const saved = Local.load();
 if (saved && saved.settings) S = Object.assign(S, saved, { settings: Object.assign({}, S.settings, saved.settings) });
+if (S.settings.cycle !== P.cycle) {
+  S.settings.cycle = P.cycle; S.settings.startDate = null; S.settings.weekOverride = null;
+  if (S.active && !dayOf(S.active.dayId)) S.active = null;
+  Local.save();
+}
 if (S.active) view = "workout";
 render();
 Cloud.init();
