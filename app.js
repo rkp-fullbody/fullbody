@@ -384,7 +384,12 @@ function infoSheet(id) {
   let h = "";
   if (ex.img) h += `<img class="photo" src="${img(ex.img)}" alt="${esc(ex.name)}">`;
   h += `<h2 style="margin:12px 0 2px">${esc(ex.name)}</h2><div class="mut sm">${esc(ex.muscles || "")}</div>`;
-  if (ex.fig && window.hasFigure(ex.fig)) h += window.figureSVG(ex.fig);
+  const figHtml = (ex.fig && window.hasFigure(ex.fig)) ? window.figureSVG(ex.fig) : "";
+  if (ex.photo && window.PHOTO_BASE) {
+    const u = n => window.PHOTO_BASE + ex.photo + "/" + n + ".jpg";
+    h += `<div class="ph"><figure><img src="${u(0)}" alt="старт" onerror="this.closest('.ph').classList.add('err')"><figcaption>старт</figcaption></figure><figure><img src="${u(1)}" alt="фініш" onerror="this.closest('.ph').classList.add('err')"><figcaption>фініш</figcaption></figure></div>`;
+    if (figHtml) h += `<div class="figwrap">${figHtml}</div>`;
+  } else if (figHtml) h += figHtml;
   if (ex.type !== "cardio") h += `<div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="pill acc">${planTxt(ex, curWeek())}</span>${ex.rest ? `<span class="pill">відпочинок ${mmss(ex.rest)}</span>` : ""}${ex.start ? `<span class="pill">старт ${fmt(ex.start)} кг${ex.type === "assist" ? " асисту" : ""}</span>` : ""}</div>`;
   h += `<h3 style="margin-top:16px">Як виконувати</h3><ol>${ex.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
   if (ex.mistakes && ex.mistakes.length) h += `<h3 style="margin-top:12px">Типові помилки</h3><ul class="bad">${ex.mistakes.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
