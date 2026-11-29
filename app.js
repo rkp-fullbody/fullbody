@@ -403,7 +403,7 @@ function showSummary(a) {
   let h = `<h2 style="margin-top:0">Тренування завершено 🎉</h2><div class="mut">${esc(d.name)} · ${dateLabel(a.startedAt)}</div>
     <div class="kv" style="margin-top:14px"><span class="mut">Тривалість</span><b>${dur(sm.ms)}</b><span class="mut">Підходів</span><b>${sm.sets}</b><span class="mut">Тоннаж</span><b>${Math.round(sm.vol).toLocaleString("uk-UA")} кг</b></div>`;
   if (sm.prs.length) h += `<h3 style="margin-top:16px">Нові рекорди</h3><ul>${sm.prs.map(p => `<li><span class="pr">🏆 ${esc(EX[p.id].name)}</span>: розрахунковий максимум ${fmt(Math.round(p.best * 10) / 10)} кг (було ${fmt(Math.round(p.prev * 10) / 10)})</li>`).join("")}</ul>`;
-  if (a.dayId === "A") h += `<div class="banner" style="margin-top:14px">Тепер басейн і спа. Наступне тренування: понеділок, день B.</div>`;
+  if (a.dayId === "C") h += `<div class="banner" style="margin-top:14px">Тепер басейн і спа. Наступне тренування: понеділок, день A.</div>`;
   h += `<button class="btn pri full" style="margin-top:16px" data-act="closeov">Готово</button>`;
   openSheet(h);
 }
@@ -611,6 +611,9 @@ async function importData() {
 /* ---------- boot ---------- */
 const saved = Local.load();
 if (saved && saved.settings) S = Object.assign(S, saved, { settings: Object.assign({}, S.settings, saved.settings) });
+if (S.settings.dataVersion !== 2) {
+  S.sessions = []; S.active = null; S.settings.dataVersion = 2; S.settings.cycle = null;
+}
 if (S.settings.cycle !== P.cycle) {
   S.settings.cycle = P.cycle; S.settings.startDate = null; S.settings.weekOverride = null;
   if (S.active && !dayOf(S.active.dayId)) S.active = null;

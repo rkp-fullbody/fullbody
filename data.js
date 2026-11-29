@@ -1,18 +1,18 @@
 /* Програма: цикл 1 (тижні 1-4) + розвантажувальний тиждень 5 */
 window.PROGRAM = {
-  cycle: 2,
+  cycle: 1,
   weeks: 5,
   deloadWeek: 5,
   days: [
-    { id: "A", name: "День A · Ноги", short: "Ноги", weekday: 6, when: "Субота, після гри",
-      note: "Після гри поїж і зачекай 3+ год. Важке на початку. Якщо гра була важкою: мінус 1 підхід у присіданнях і румунській тязі, Nordic заміни згинанням ніг, руки і задню дельту можна пропустити.",
-      ex: ["bike","smithsquat","pullup","dips","rdl","legpress","nordic","calf","dbcurl","ohext","revfly","crunch"] },
-    { id: "B", name: "День B · Верх", short: "Верх", weekday: 1, when: "Понеділок",
+    { id: "A", name: "День A · Верх", short: "Верх", weekday: 1, when: "Понеділок",
       note: "Ноги майже не навантажуємо: завтра футбол. Лава для жиму на позначці 3 (≈30°).",
       ex: ["bike","incdb","latpull","lowrow","pecfly","dblateral","facepull","bbcurl","rope","legraise"] },
-    { id: "C", name: "День C · Full body", short: "Full body", weekday: 3, when: "Середа",
+    { id: "B", name: "День B · Full body", short: "Full body", weekday: 3, when: "Середа",
       note: "До гри 72 год. Без відмови на ноги. Жим гантелей сидячи легше, ніж зазвичай: плечі вже працювали в жимі лежачи.",
-      ex: ["bike","bench","lunges","dbrow","dbpress","legext","hyperext","adduct","abduct","crunch"] }
+      ex: ["bike","bench","lunges","dbrow","dbpress","legext","hyperext","adduct","abduct","crunch"] },
+    { id: "C", name: "День C · Ноги", short: "Ноги", weekday: 6, when: "Субота, після гри",
+      note: "Після гри поїж і зачекай 3+ год. Важке на початку. Якщо гра була важкою: мінус 1 підхід у присіданнях і румунській тязі, Nordic заміни згинанням ніг, руки і задню дельту можна пропустити.",
+      ex: ["bike","smithsquat","pullup","dips","rdl","legpress","nordic","calf","dbcurl","ohext","revfly","crunch"] }
   ]
 };
 
@@ -180,13 +180,13 @@ window.EX = {
     mistakes: ["Сильне відхилення назад", "Тяга за голову"],
     video: "close grip lat pulldown" },
 
-  pecfly: { name: "Зведення рук у тренажері", type: "weight", img: "pecdeck", sets: 3, reps: [12,15], rest: 60, start: 32, inc: 7, stack: true,
+  pecfly: { name: "Зведення рук у тренажері", type: "weight", img: "pecdeck", sets: 3, reps: [12,15], rest: 60, start: 45, inc: 7, stack: true,
     muscles: "Груди",
     steps: ["Ручки на рівні грудей, лікті злегка зігнуті.", "Зводь руки дугою перед грудьми, пауза 1 с.", "Повільно розведи до легкого розтягу."],
     mistakes: ["Плечі виходять уперед", "Занадто глибокий розтяг"],
     video: "pec deck fly technique" },
 
-  adduct: { name: "Зведення ніг", type: "weight", img: "adduction", sets: 3, reps: [12,15], rest: 60, start: 39, inc: 7, stack: true,
+  adduct: { name: "Зведення ніг", type: "weight", img: "adduction", sets: 3, reps: [12,15], rest: 60, start: 46, inc: 7, stack: true,
     muscles: "Привідні м'язи (профілактика травм паху)",
     steps: ["Налаштуй ширину так, щоб відчувався легкий розтяг.", "Зводь ноги разом, пауза 1 с.", "Повільно розводь."],
     mistakes: ["Ривки", "Завелика стартова ширина"],
@@ -204,7 +204,7 @@ window.EX = {
     mistakes: ["Лікті відриваються", "Різке опускання"],
     alt: "Тренажер для біцепса", altImg: "armcurl", unit: "з грифом", video: "ez bar preacher curl" },
 
-  rope: { name: "Розгинання рук з канатом", type: "weight", img: "triceps", sets: 3, reps: [10,12], rest: 60, start: 18, inc: 5, stack: true, ss: "Суперсет з біцепсом",
+  rope: { name: "Розгинання рук з канатом", type: "weight", img: "triceps", sets: 3, reps: [10,12], rest: 60, start: 23, inc: 5, stack: true, ss: "Суперсет з біцепсом",
     muscles: "Трицепс",
     steps: ["Канат на верхньому блоці, лікті притиснуті до корпусу.", "Розгинай руки вниз, розводячи кінці каната.", "Повільно повертай до кута 90°."],
     mistakes: ["Лікті ходять уперед-назад", "Допомога корпусом"],
