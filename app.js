@@ -106,9 +106,10 @@ function planReps(ex, w) { return (ex.weekReps && ex.weekReps[w]) || ex.reps || 
 function repsTxt(ex, w) { const r = planReps(ex, w); const b = r[0] === r[1] ? `${r[0]}` : `${r[0]}-${r[1]}`; return ex.type === "time" ? b + " с" : b; }
 function planTxt(ex, w) { return `${planSets(ex, w)} × ${repsTxt(ex, w)}${ex.perSide ? " на бік" : ""}`; }
 function finished() { return S.sessions.filter(s => s.finishedAt).sort((a, b) => b.startedAt - a.startedAt); }
-function lastEntry(exId, excludeId) {
+function lastEntry(exId, excludeId, since) {
   for (const s of finished()) {
     if (s.id === excludeId) continue;
+    if (since && s.startedAt < since) continue;
     const e = s.entries && s.entries[exId];
     if (!e) continue;
     if (e.sets && e.sets.some(x => x.done)) return { s, e };
@@ -118,7 +119,7 @@ function lastEntry(exId, excludeId) {
 }
 function suggest(ex, w) {
   if (!isLoad(ex)) return null;
-  const L = lastEntry(ex.id);
+  const L = lastEntry(ex.id, null, ex.restart ? P.revisedAt : 0);
   const done = L ? L.e.sets.filter(x => x.done && isFinite(num(x.w))) : [];
   if (!done.length) return { w: ex.start, why: "start" };
   const ws = done.map(x => num(x.w));
@@ -320,6 +321,7 @@ function sugLine(ex, w) {
   if (sg.why === "bwmax") return `<div class="sug up">Минулого разу все без асисту на максимум повторів. Час додавати обтяження (пояс або гантеля між стоп): скажи Claude, щоб додав рядок.</div>`;
   if (sg.why === "deload") return `<div class="sug">Розвантаження: <b>${fmt(sg.w)} ${u}</b>, вдвічі менше підходів, без відмови.</div>`;
   if (sg.why === "miss") return `<div class="sug">Минулого разу не вийшов мінімум повторів. Лиши <b>${fmt(sg.w)} ${u}</b> і добери повтори.</div>`;
+  if (ex.type === "assist" && !sg.w) return `<div class="sug">Без асисту (впиши 0). Ціль: по ${sg.rmax || planReps(ex, w)[1]} в усіх підходах.</div>`;
   return `<div class="sug">Сьогодні: <b>${fmt(sg.w)} ${u}</b>. Коли в усіх підходах буде ${sg.rmax}, вага зросте.</div>`;
 }
 function warmupLine(ex, w) {

@@ -3,16 +3,17 @@ window.PROGRAM = {
   cycle: 1,
   weeks: 5,
   deloadWeek: 5,
+  revisedAt: 1796542800000,
   days: [
     { id: "A", name: "День A · Верх", short: "Верх", weekday: 1, when: "Понеділок",
       note: "Ноги майже не навантажуємо: завтра футбол. Лава для жиму на позначці 3 (≈30°).",
-      ex: ["bike","incdb","latpull","lowrow","pecfly","dblateral","facepull","bbcurl","rope","legraise"] },
+      ex: ["bike","incdb","latpull","lowrow","pecfly","dblateral","armcurl","dips","legraise"] },
     { id: "B", name: "День B · Full body", short: "Full body", weekday: 3, when: "Середа",
-      note: "До гри 72 год. Без відмови на ноги. Жим гантелей сидячи легше, ніж зазвичай: плечі вже працювали в жимі лежачи.",
-      ex: ["bike","bench","lunges","dbrow","dbpress","legext","hyperext","adduct","abduct","crunch"] },
+      note: "До гри 72 год. Без відмови на ноги. Жим гантелей сидячи легше, ніж зазвичай: плечі вже працювали в жимі лежачи. Три суперсети економлять час.",
+      ex: ["bike","bench","lunges","dbrow","dbpress","legext","legcurl","hyperext","calf","adduct","abduct","crunch"] },
     { id: "C", name: "День C · Ноги", short: "Ноги", weekday: 6, when: "Субота, після гри",
-      note: "Після гри поїж і зачекай 3+ год. Важке на початку. Якщо гра була важкою: мінус 1 підхід у присіданнях і румунській тязі, Nordic заміни згинанням ніг, руки і задню дельту можна пропустити.",
-      ex: ["bike","smithsquat","pullup","dips","rdl","legpress","nordic","calf","dbcurl","ohext","revfly","crunch"] }
+      note: "Після гри поїж і зачекай 3+ год. Важке на початку. Якщо гра була важкою: мінус 1 підхід у присіданнях і румунській тязі, руки можна пропустити.",
+      ex: ["bike","squat","pullup","rdl","legpress","dbcurl","ohext","revfly","crunch"] }
   ]
 };
 
@@ -25,6 +26,10 @@ window.EX = {
     steps: ["Велотренажер або еліпс 5-7 хв у легкому темпі.", "Махи ногами вперед-назад і в сторони по 10.", "Випади з поворотом корпусу 2 × 6.", "2-3 короткі прискорення на доріжці або 2-3 стрибки на місці."],
     mistakes: [], video: "dynamic warm up football" },
 
+  armcurl: { photo: "Machine_Bicep_Curl", name: "Біцепс у тренажері", type: "weight", img: "armcurl", fig: "curl", sets: 3, reps: [10,12], rest: 60, start: 36, inc: 7, stack: true,
+    muscles: "Біцепс",
+    steps: ["Сидіння так, щоб лікті лежали на подушці на рівні осі тренажера.", "Згинай руки догори, пауза 1 с.", "Повільно опускай майже до прямих рук.", "Менше навантажує передпліччя, ніж штанга."],
+    mistakes: ["Лікті відриваються від подушки", "Ривки"], video: "machine bicep curl form" },
   bike: { name: "Велотренажер", type: "cardio", img: "cardio", min: "10-15",
     muscles: "Коліна, загальна розминка",
     steps: ["10-15 хв у легкому темпі, коліна прогріваються.", "Потім махи ногами і кругові рухи плечима по 10."],
@@ -42,12 +47,12 @@ window.EX = {
     mistakes: ["Таз відривається від спинки внизу", "Коліна всередину", "Повне блокування колін"],
     video: "leg press technique" },
 
-  legcurl: { photo: "Seated_Leg_Curl", name: "Згинання ніг сидячи", type: "weight", img: "legcurl", fig: "legcurl", sets: 3, reps: [10,12], rest: 60, start: 32, inc: 7, stack: true,
+  legcurl: { photo: "Seated_Leg_Curl", name: "Згинання ніг сидячи", type: "weight", img: "legcurl", fig: "legcurl", sets: 3, reps: [10,12], rest: 90, start: 32, inc: 7, stack: true, ss: "Суперсет з розгинанням ніг",
     muscles: "Задня поверхня стегна",
     steps: ["Вісь коліна точно навпроти осі тренажера.", "Верхній валик щільно на стегнах, нижній трохи вище п'ят.", "Носки на себе.", "Згинай за 1 с, пауза 1 с, повертай за 3 с."],
     mistakes: ["Таз піднімається", "Ривки вагою"], video: "seated leg curl form" },
 
-  legext: { photo: "Leg_Extensions", name: "Розгинання ніг", type: "weight", img: "legext", fig: "legext", sets: 3, reps: [12,12], rest: 60, start: 66, inc: 7, stack: true,
+  legext: { photo: "Leg_Extensions", name: "Розгинання ніг", type: "weight", img: "legext", fig: "legext", sets: 3, reps: [12,12], rest: 0, start: 73, inc: 7, stack: true, ss: "Суперсет зі згинанням ніг",
     muscles: "Квадрицепси",
     steps: ["Спинка так, щоб коліно було навпроти осі тренажера.", "Валик на гомілці над стопою.", "Розгинай до прямих ніг, пауза 1 с.", "Повільно опускай."],
     mistakes: ["Ривки", "Таз відривається від сидіння"], video: "leg extension machine form" },
@@ -58,9 +63,9 @@ window.EX = {
     mistakes: ["Коліно завалюється всередину", "Корпус нахиляється вперед"],
     alt: "Болгарські спліт-присідання", video: "dumbbell reverse lunge" },
 
-  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "bw", img: null, fig: "hyperext", sets: 3, reps: [12,12], rest: 60,
+  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "weight", img: null, fig: "hyperext", sets: 3, reps: [12,12], start: 10, inc: 2.5, rest: 0, ss: "Суперсет з підйомами на носки", unit: "диск у руках",
     muscles: "Сідниці, задня поверхня стегна, розгиначі спини",
-    steps: ["Валик під тазовими кістками, тіло рівне.", "Спина рівна, нахиляйся вперед від таза.", "Піднімайся до прямої лінії, стискаючи сідниці, не прогинайся вище.", "Коли 12 легко, тримай диск 5-10 кг біля грудей (запиши в нотатці)."],
+    steps: ["Валик під тазовими кістками, тіло рівне.", "Спина рівна, нахиляйся вперед від таза.", "Піднімайся до прямої лінії, стискаючи сідниці, не прогинайся вище.", "Диск тримай біля грудей, у журнал пиши його вагу."],
     mistakes: ["Перерозгинання в попереку вгорі", "Ривки"], video: "45 degree hyperextension glutes" },
 
   abduct: { photo: "Thigh_Abductor", name: "Розведення ніг", type: "weight", img: "abduction", fig: "abduct", sets: 3, reps: [15,15], rest: 60, start: 39, inc: 7, stack: true, ss: "Суперсет зі зведенням",
@@ -68,7 +73,7 @@ window.EX = {
     steps: ["Сядь, спина притиснута.", "Розводь ноги в сторони, пауза 1 с.", "Повільно зводь. Одразу після зведення ніг, потім відпочинок."],
     mistakes: ["Ривки", "Таз ковзає по сидінню"], video: "hip abduction machine" },
 
-  dbcurl: { photo: "Dumbbell_Bicep_Curl", name: "Біцепс гантелі → молотки", type: "weight", img: "dumbbells", fig: "dbcurl", sets: 2, reps: [10,12], rest: 0, start: 12, inc: 2, perHand: true, ss: "Суперсет з трицепсом",
+  dbcurl: { photo: "Dumbbell_Bicep_Curl", name: "Біцепс гантелі → молотки", type: "weight", img: "dumbbells", fig: "dbcurl", sets: 2, reps: [10,12], rest: 0, start: 12.5, restart: true, inc: 2.5, perHand: true, ss: "Суперсет з трицепсом",
     muscles: "Біцепс, плечопроменевий",
     steps: ["Згинання з супінацією до відмови, лікті притиснуті.", "Без паузи тими ж гантелями роби молотки (нейтральний хват), скільки вийде.", "У журнал пиши повтори звичайного згинання, молотки в нотатку.", "Одразу переходь до трицепса."],
     mistakes: ["Розгойдування корпусом", "Лікті йдуть уперед"], video: "dumbbell curl to hammer curl drop" },
@@ -93,12 +98,12 @@ window.EX = {
     steps: ["Спинка лави вертикально або на крок нижче.", "Гантелі на рівні вух, лікті трохи попереду корпусу.", "Вижми вгору, гантелі сходяться.", "Повільно опусти до рівня вух."],
     mistakes: ["Прогин у попереку", "Лікті розведені точно в сторони"], video: "seated dumbbell shoulder press" },
 
-  legraise: { photo: "Hanging_Leg_Raise", name: "Підйоми ніг у висі", type: "bw", img: "wallbars", fig: "legraise", sets: 3, reps: [10,12], rest: 60,
+  legraise: { photo: "Hanging_Leg_Raise", name: "Підйоми ніг у висі", type: "bw", img: "wallbars", fig: "legraise", sets: 3, reps: [10,12], rest: 90, ss: "Суперсет з брусами",
     muscles: "Прямий м'яз живота, згиначі стегна",
     steps: ["Вис на турніку, плечі активні.", "Підтягуй коліна (легше) або прямі ноги (важче) вгору, підкручуючи таз.", "Повільно опускай без розгойдування."],
     mistakes: ["Розгойдування", "Ривок ногами без підкручування таза"], video: "hanging leg raise form" },
 
-  squat: { name: "Присідання зі штангою", type: "weight", img: "rack", fig: "squat", sets: 4, reps: [5,6], rest: 150, start: 60, inc: 5, barbell: true, warmup: true,
+  squat: { name: "Присідання зі штангою", type: "weight", img: "rack", fig: "squat", sets: 4, reps: [6,6], rest: 150, start: 72.5, inc: 5, bar: 20, warmup: true, photo: "Barbell_Squat",
     muscles: "Квадрицепси, сідниці, задня поверхня стегна, корпус",
     steps: ["Гриф на верх трапецій, хват трохи ширше плечей, лікті вниз.", "Зніми штангу, два кроки назад. Стопи на ширині плечей, носки трохи назовні.", "Вдих, напруж прес і опускайся: таз назад і вниз, коліна йдуть у напрямку носків.", "Опустись до паралелі стегна з підлогою або трохи нижче, спина рівна.", "Встань, тиснучи всією стопою, видих угорі."],
     mistakes: ["Коліна завалюються всередину", "П'яти відриваються від підлоги", "Поперек округлюється внизу"],
@@ -110,9 +115,9 @@ window.EX = {
     mistakes: ["Відбивання штанги від грудей", "Лікті розведені на 90°", "Таз відривається від лави"],
     alt: "Жим у Сміті", video: "barbell bench press technique" },
 
-  rdl: { photo: "Romanian_Deadlift", name: "Румунська тяга", type: "weight", img: "rack", fig: "rdl", sets: 3, reps: [8,8], rest: 120, start: 60, inc: 5, bar: 20, warmup: true,
+  rdl: { photo: "Romanian_Deadlift", name: "Румунська тяга", type: "weight", img: "rack", fig: "rdl", sets: 3, reps: [6,8], rest: 120, start: 70, inc: 5, bar: 20, warmup: true,
     muscles: "Задня поверхня стегна, сідниці, розгиначі спини",
-    steps: ["Візьми штангу з рами на рівні стегон, хват на ширині плечей.", "Коліна трохи зігнуті і так лишаються весь рух.", "Відводь таз назад, гриф ковзає по стегнах униз.", "Опускайся до середини гомілки або поки спина рівна і відчуваєш розтяг задньої поверхні стегна.", "Повертайся, штовхаючи таз уперед, стисни сідниці вгорі."],
+    steps: ["Якщо хват не тримає, використовуй лямки для тяги.", "Візьми штангу з рами на рівні стегон, хват на ширині плечей.", "Коліна трохи зігнуті і так лишаються весь рух.", "Відводь таз назад, гриф ковзає по стегнах униз.", "Опускайся до середини гомілки або поки спина рівна і відчуваєш розтяг задньої поверхні стегна.", "Повертайся, штовхаючи таз уперед, стисни сідниці вгорі."],
     mistakes: ["Округлена спина", "Присідання замість нахилу", "Гриф далеко від ніг"],
     alt: "Румунська тяга з гантелями", video: "romanian deadlift technique" },
 
@@ -134,11 +139,11 @@ window.EX = {
     mistakes: ["Згинання в тазі", "Швидке падіння без контролю"],
     alt: "Згинання ніг сидячи, якщо після гри задня поверхня стегна забита", altImg: "legcurl", video: "nordic hamstring curl progression" },
 
-  calf: { photo: "Smith_Machine_Calf_Raise", name: "Підйоми на носки в Сміті", type: "weight", img: "smith", fig: "calf", sets: 3, reps: [12,15], rest: 60, start: 51.3, inc: 10, bar: 11.3,
+  calf: { photo: "Smith_Machine_Calf_Raise", name: "Підйоми на носки в Сміті", type: "weight", img: "smith", fig: "calf", sets: 3, reps: [12,15], rest: 90, start: 51.3, inc: 10, bar: 11.3, ss: "Суперсет з гіперекстензією",
     muscles: "Литкові м'язи",
     steps: ["Гриф Сміта врівноважений: 11,3 кг стартового опору. Вага в журналі разом із ним.", "Став носки на степ-платформу під грифом Сміта, п'яти звисають.", "Гриф на трапеціях, ноги майже прямі.", "Опусти п'яти максимально вниз, пауза 1 с.", "Піднімись на носки якнайвище, пауза 1 с."],
     mistakes: ["Пружинення без паузи", "Згинання колін"],
-    unit: "диски, разом", video: "smith machine calf raise" },
+    video: "smith machine calf raise" },
 
   crunch: { photo: "Ab_Crunch_Machine", name: "Скручування в тренажері", type: "weight", img: "crunch", fig: "crunch", sets: 3, reps: [12,15], rest: 60, start: 45, inc: 7, stack: true,
     muscles: "Прямий м'яз живота",
@@ -162,7 +167,7 @@ window.EX = {
     mistakes: ["Занадто крутий кут лави", "Гантелі падають униз без контролю"],
     alt: "Жим штанги на похилій лаві", altImg: "inclinebench", video: "incline dumbbell press technique" },
 
-  lowrow: { photo: "Seated_Cable_Rows", name: "Тяга нижнього блока", type: "weight", img: "lowrow", fig: "lowrow", sets: 3, reps: [10,12], rest: 90, start: 45, inc: 7, stack: true,
+  lowrow: { photo: "Seated_Cable_Rows", name: "Тяга нижнього блока", type: "weight", img: "lowrow", fig: "lowrow", sets: 3, reps: [10,12], rest: 90, start: 39, inc: 7, stack: true, restart: true,
     muscles: "Середина спини, найширші",
     steps: ["Сядь, ноги на упорі, коліна трохи зігнуті.", "Спина рівна, тягни рукоятку до живота.", "Лікті вздовж корпусу, зведи лопатки.", "Повільно відпусти, плечі йдуть уперед на розтяг."],
     mistakes: ["Розгойдування корпусом", "Округлення спини"],
@@ -174,19 +179,19 @@ window.EX = {
     mistakes: ["Прогин у попереку", "Плечі піднімаються до вух"],
     video: "machine shoulder press technique" },
 
-  latpull: { photo: "Close-Grip_Front_Lat_Pulldown", name: "Тяга верхнього блока", type: "weight", img: "latpull", fig: "latpull", sets: 3, reps: [10,12], rest: 90, start: 45, inc: 7, stack: true,
+  latpull: { photo: "Close-Grip_Front_Lat_Pulldown", name: "Тяга верхнього блока", type: "weight", img: "latpull", fig: "latpull", sets: 3, reps: [10,12], rest: 90, start: 45, inc: 7, stack: true, restart: true,
     muscles: "Найширші, біцепс",
     steps: ["Валики щільно на стегнах.", "Хват без великого пальця, щоб менше працював біцепс.", "Опусти плечі і тягни ліктями вниз до кишень, а не руками.", "Повільно відпусти до повного розтягу."],
     mistakes: ["Сильне відхилення назад", "Тяга за голову"],
     video: "close grip lat pulldown" },
 
-  pecfly: { photo: "Butterfly", name: "Зведення рук у тренажері", type: "weight", img: "pecdeck", fig: "pecfly", sets: 3, reps: [12,15], rest: 60, start: 45, inc: 7, stack: true,
+  pecfly: { photo: "Butterfly", name: "Зведення рук у тренажері", type: "weight", img: "pecdeck", fig: "pecfly", sets: 3, reps: [12,15], rest: 60, start: 52, inc: 7, stack: true, restart: true,
     muscles: "Груди",
     steps: ["Ручки на рівні грудей, лікті злегка зігнуті.", "Зводь руки дугою перед грудьми, пауза 1 с.", "Повільно розведи до легкого розтягу."],
     mistakes: ["Плечі виходять уперед", "Занадто глибокий розтяг"],
     video: "pec deck fly technique" },
 
-  adduct: { photo: "Thigh_Adductor", name: "Зведення ніг", type: "weight", img: "adduction", fig: "adduct", sets: 3, reps: [12,15], rest: 60, start: 46, inc: 7, stack: true,
+  adduct: { photo: "Thigh_Adductor", name: "Зведення ніг", type: "weight", img: "adduction", fig: "adduct", sets: 3, reps: [12,15], rest: 0, start: 46, inc: 7, stack: true,
     muscles: "Привідні м'язи (профілактика травм паху)",
     steps: ["Налаштуй ширину так, щоб відчувався легкий розтяг.", "Зводь ноги разом, пауза 1 с.", "Повільно розводь."],
     mistakes: ["Ривки", "Завелика стартова ширина"],
@@ -233,19 +238,19 @@ window.EX = {
     mistakes: ["Прогин у попереку вгорі", "Стопи надто далеко"],
     unit: "диски, разом", video: "smith machine hip thrust" },
 
-  dips: { photo: "Dips_-_Chest_Version", name: "Віджимання на брусах", type: "assist", img: "assist", fig: "dips", sets: 3, reps: [8,12], rest: 120, start: 0, inc: 7, stack: true,
+  dips: { photo: "Dips_-_Chest_Version", name: "Віджимання на брусах", type: "assist", img: "assist", fig: "dips", sets: 3, reps: [8,12], rest: 0, start: 0, inc: 7, stack: true, ss: "Суперсет з підйомами ніг",
     muscles: "Груди, трицепс, передні дельти",
     steps: ["Без асисту: впиши 0. Якщо виходить менше 8, постав противагу (більша вага означає легше) і стань коліньми на платформу.", "Руки на брусах.", "Опускайся, поки плече не стане паралельним підлозі, корпус трохи нахилений уперед.", "Вижми вгору."],
     mistakes: ["Занадто глибоко", "Плечі виходять уперед"],
     video: "assisted dip machine" },
 
-  dbrow: { photo: "One-Arm_Dumbbell_Row", name: "Тяга гантелі однією рукою", type: "weight", img: "dumbbells", fig: "dbrow", sets: 3, reps: [10,10], rest: 60, start: 22, inc: 2.5, perSide: true,
+  dbrow: { photo: "One-Arm_Dumbbell_Row", name: "Тяга гантелі однією рукою", type: "weight", img: "dumbbells", fig: "dbrow", sets: 3, reps: [10,10], rest: 60, start: 20, inc: 2.5, perSide: true, restart: true,
     muscles: "Найширші, середина спини",
     steps: ["Коліно і рука на лаві, спина паралельна підлозі.", "Гантель у вільній руці.", "Тягни лікоть до кишені вздовж корпусу.", "Повільно опусти. Усі повтори однією рукою, потім іншою."],
     mistakes: ["Поворот корпусу", "Ривок"],
     video: "one arm dumbbell row" },
 
-  revfly: { photo: "Reverse_Machine_Flyes", name: "Розведення на задню дельту", type: "weight", img: "pecdeck", fig: "revfly", sets: 3, reps: [15,15], rest: 60, start: 39, inc: 7, stack: true,
+  revfly: { photo: "Reverse_Machine_Flyes", name: "Розведення на задню дельту", type: "weight", img: "pecdeck", fig: "revfly", sets: 3, reps: [15,15], rest: 0, start: 39, inc: 7, stack: true, restart: true, ss: "Суперсет зі скручуванням",
     muscles: "Задні дельти, верх спини",
     steps: ["Сядь обличчям до спинки тренажера, ручки в режим задньої дельти.", "Руки майже прямі, розводь їх у сторони і назад.", "Пауза 1 с, повільно повертай."],
     mistakes: ["Ривки", "Плечі піднімаються"],
