@@ -63,7 +63,7 @@ window.EX = {
     mistakes: ["Коліно завалюється всередину", "Корпус нахиляється вперед"],
     alt: "Болгарські спліт-присідання", video: "dumbbell reverse lunge" },
 
-  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "weight", img: null, fig: "hyperext", sets: 3, reps: [12,12], start: 10, inc: 2.5, rest: 0, ss: "Суперсет з підйомами на носки", unit: "диск у руках",
+  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "weight", img: null, fig: "hyperext", sets: 3, reps: [12,12], start: 10, inc: 2.5, rest: 60, unit: "диск у руках",
     muscles: "Сідниці, задня поверхня стегна, розгиначі спини",
     steps: ["Валик під тазовими кістками, тіло рівне.", "Спина рівна, нахиляйся вперед від таза.", "Піднімайся до прямої лінії, стискаючи сідниці, не прогинайся вище.", "Диск тримай біля грудей, у журнал пиши його вагу."],
     mistakes: ["Перерозгинання в попереку вгорі", "Ривки"], video: "45 degree hyperextension glutes" },
@@ -139,7 +139,7 @@ window.EX = {
     mistakes: ["Згинання в тазі", "Швидке падіння без контролю"],
     alt: "Згинання ніг сидячи, якщо після гри задня поверхня стегна забита", altImg: "legcurl", video: "nordic hamstring curl progression" },
 
-  calf: { photo: "Smith_Machine_Calf_Raise", name: "Підйоми на носки в Сміті", type: "weight", img: "smith", fig: "calf", sets: 3, reps: [12,15], rest: 90, start: 51.3, inc: 10, bar: 11.3, ss: "Суперсет з гіперекстензією",
+  calf: { photo: "Smith_Machine_Calf_Raise", name: "Підйоми на носки в Сміті", type: "weight", img: "smith", fig: "calf", sets: 3, reps: [12,15], rest: 60, start: 51.3, inc: 10, bar: 11.3,
     muscles: "Литкові м'язи",
     steps: ["Гриф Сміта врівноважений: 11,3 кг стартового опору. Вага в журналі разом із ним.", "Став носки на степ-платформу під грифом Сміта, п'яти звисають.", "Гриф на трапеціях, ноги майже прямі.", "Опусти п'яти максимально вниз, пауза 1 с.", "Піднімись на носки якнайвище, пауза 1 с."],
     mistakes: ["Пружинення без паузи", "Згинання колін"],
@@ -191,7 +191,7 @@ window.EX = {
     mistakes: ["Плечі виходять уперед", "Занадто глибокий розтяг"],
     video: "pec deck fly technique" },
 
-  adduct: { photo: "Thigh_Adductor", name: "Зведення ніг", type: "weight", img: "adduction", fig: "adduct", sets: 3, reps: [12,15], rest: 0, start: 46, inc: 7, stack: true,
+  adduct: { photo: "Thigh_Adductor", name: "Зведення ніг", type: "weight", img: "adduction", fig: "adduct", sets: 3, reps: [12,15], rest: 0, start: 46, inc: 7, stack: true, ss: "Суперсет з розведенням",
     muscles: "Привідні м'язи (профілактика травм паху)",
     steps: ["Налаштуй ширину так, щоб відчувався легкий розтяг.", "Зводь ноги разом, пауза 1 с.", "Повільно розводь."],
     mistakes: ["Ривки", "Завелика стартова ширина"],
