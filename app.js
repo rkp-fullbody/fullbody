@@ -94,9 +94,14 @@ let saveT = null;
 function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 400); }
 
 /* ---------- program logic ---------- */
+function mondayOf(d) { const x = dayStart(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function weekAt(t) {
+  if (!S.settings.startDate) return 1;
+  return Math.floor(Math.round((dayStart(t) - mondayOf(parseISO(S.settings.startDate))) / 864e5) / 7) + 1;
+}
 function rawWeek() {
   if (!S.settings.startDate) return 1;
-  const days = Math.floor((dayStart(new Date()) - parseISO(S.settings.startDate)) / 864e5);
+  const days = Math.round((dayStart(new Date()) - mondayOf(parseISO(S.settings.startDate))) / 864e5);
   return Math.floor(days / 7) + 1;
 }
 function curWeek() { if (S.settings.weekOverride) return +S.settings.weekOverride; return Math.min(Math.max(rawWeek(), 1), P.weeks); }
@@ -123,8 +128,11 @@ function suggest(ex, w) {
   const done = L ? L.e.sets.filter(x => x.done && isFinite(num(x.w))) : [];
   if (!done.length) return { w: ex.start, why: "start" };
   const ws = done.map(x => num(x.w));
-  const lw = ex.type === "assist" ? Math.min(...ws) : Math.max(...ws);
-  const atW = done.filter(x => num(x.w) === lw);
+  const cnt = {}; ws.forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+  const top = Math.max(...Object.values(cnt));
+  const cands = Object.keys(cnt).filter(k => cnt[k] === top).map(Number);
+  const lw = ex.type === "assist" ? Math.min(...cands) : Math.max(...cands);
+  const atW = done.filter(x => ex.type === "assist" ? num(x.w) <= lw : num(x.w) >= lw);
   const lwk = L.s.week || 1;
   const [rmin, rmax] = planReps(ex, lwk);
   const target = planSets(ex, lwk);
@@ -137,13 +145,13 @@ function suggest(ex, w) {
   return { w: lw, why: miss ? "miss" : "same", rmax };
 }
 function dayOf(id) { return P.days.find(d => d.id === id); }
-function weekSessions(w) { return finished().filter(s => s.week === w && (s.cycle || 1) === P.cycle && (!S.settings.startDate || s.startedAt >= parseISO(S.settings.startDate).getTime())); }
+function weekSessions(w) { return finished().filter(s => s.week === w && (s.cycle || 1) === P.cycle && (!S.settings.startDate || s.startedAt >= mondayOf(parseISO(S.settings.startDate)).getTime())); }
 
 /* ---------- workout actions ---------- */
 function startWorkout(dayId) {
   if (S.active) { view = "workout"; render(); return; }
   const d = dayOf(dayId);
-  if (!S.settings.startDate && !S.settings.weekOverride) S.settings.startDate = isoDate(new Date());
+  if (!S.settings.startDate && !S.settings.weekOverride) S.settings.startDate = isoDate(mondayOf(new Date()));
   const w = curWeek();
   const entries = {};
   d.ex.forEach(id => {
@@ -620,6 +628,11 @@ const saved = Local.load();
 if (saved && saved.settings) S = Object.assign(S, saved, { settings: Object.assign({}, S.settings, saved.settings) });
 if (S.settings.dataVersion !== 2) {
   S.sessions = []; S.active = null; S.settings.dataVersion = 2; S.settings.cycle = null;
+}
+if (S.settings.startDate && S.settings.weekFix !== 1) {
+  S.settings.startDate = isoDate(mondayOf(parseISO(S.settings.startDate)).getTime() < parseISO(S.settings.startDate).getTime() && parseISO(S.settings.startDate).getDay() === 0 ? new Date(parseISO(S.settings.startDate).getTime() + 864e5) : mondayOf(parseISO(S.settings.startDate)));
+  S.sessions.forEach(x => { if ((x.cycle || 1) === P.cycle) x.week = weekAt(x.startedAt); });
+  S.settings.weekFix = 1; Local.save();
 }
 if (S.settings.cycle !== P.cycle) {
   S.settings.cycle = P.cycle; S.settings.startDate = null; S.settings.weekOverride = null;

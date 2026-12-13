@@ -10,7 +10,7 @@ window.PROGRAM = {
       ex: ["bike","incdb","latpull","lowrow","pecfly","dblateral","armcurl","dips","legraise"] },
     { id: "B", name: "День B · Full body", short: "Full body", weekday: 3, when: "Середа",
       note: "До гри 72 год. Без відмови на ноги. Жим гантелей сидячи легше, ніж зазвичай: плечі вже працювали в жимі лежачи. Три суперсети економлять час.",
-      ex: ["bike","bench","lunges","dbrow","dbpress","legext","legcurl","hyperext","calf","adduct","abduct","crunch"] },
+      ex: ["bike","bench","lunges","dbrow","dbpress","legext","legcurl","hyperext","lpcalf","adduct","abduct","crunch"] },
     { id: "C", name: "День C · Ноги", short: "Ноги", weekday: 6, when: "Субота, після гри",
       note: "Після гри поїж і зачекай 3+ год. Важке на початку. Якщо гра була важкою: мінус 1 підхід у присіданнях і румунській тязі, руки можна пропустити.",
       ex: ["bike","squat","pullup","rdl","legpress","dbcurl","ohext","revfly","crunch"] }
@@ -30,6 +30,11 @@ window.EX = {
     muscles: "Біцепс",
     steps: ["Сидіння так, щоб лікті лежали на подушці на рівні осі тренажера.", "Згинай руки догори, пауза 1 с.", "Повільно опускай майже до прямих рук.", "Менше навантажує передпліччя, ніж штанга."],
     mistakes: ["Лікті відриваються від подушки", "Ривки"], video: "machine bicep curl form" },
+  lpcalf: { photo: "Calf_Press_On_The_Leg_Press_Machine", name: "Підйоми на носки на жимі ногами", type: "weight", img: "legpress", fig: "calf", sets: 3, reps: [12,15], rest: 60, start: 115.7, inc: 10, bar: 75.7,
+    muscles: "Литкові м'язи",
+    steps: ["Сядь у жим ногами, подушечки стоп на нижньому краї платформи, п'яти звисають.", "Ноги майже прямі, але без жорсткого блокування колін. Запобіжники не знімай.", "Опусти п'яти до розтягу, пауза 1 с.", "Тисни носками якнайдалі, пауза 1 с.", "Вага в журналі разом з платформою (75,7 кг)."],
+    mistakes: ["Пружинення без паузи", "Стопи зісковзують з платформи"],
+    alt: "Підйоми на носки в Сміті, якщо він вільний", altImg: "smith", video: "leg press calf raise" },
   bike: { name: "Велотренажер", type: "cardio", img: "cardio", min: "10-15",
     muscles: "Коліна, загальна розминка",
     steps: ["10-15 хв у легкому темпі, коліна прогріваються.", "Потім махи ногами і кругові рухи плечима по 10."],
@@ -63,7 +68,7 @@ window.EX = {
     mistakes: ["Коліно завалюється всередину", "Корпус нахиляється вперед"],
     alt: "Болгарські спліт-присідання", video: "dumbbell reverse lunge" },
 
-  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "weight", img: null, fig: "hyperext", sets: 3, reps: [12,12], start: 10, inc: 2.5, rest: 60, unit: "диск у руках",
+  hyperext: { photo: "Hyperextensions_Back_Extensions", name: "Гіперекстензія", type: "weight", img: null, fig: "hyperext", sets: 3, reps: [12,12], start: 10, inc: 5, rest: 60, unit: "диск у руках",
     muscles: "Сідниці, задня поверхня стегна, розгиначі спини",
     steps: ["Валик під тазовими кістками, тіло рівне.", "Спина рівна, нахиляйся вперед від таза.", "Піднімайся до прямої лінії, стискаючи сідниці, не прогинайся вище.", "Диск тримай біля грудей, у журнал пиши його вагу."],
     mistakes: ["Перерозгинання в попереку вгорі", "Ривки"], video: "45 degree hyperextension glutes" },
@@ -83,7 +88,7 @@ window.EX = {
     steps: ["Сидячи, гантель двома руками за диск над головою.", "Лікті вузько і дивляться вперед.", "Опускай гантель за голову до розтягу трицепса.", "Розгинай руки вгору."],
     mistakes: ["Лікті розходяться", "Прогин у попереку"], video: "seated dumbbell overhead triceps extension" },
 
-  dblateral: { photo: "Side_Lateral_Raise", name: "Махи гантелями в сторони", type: "weight", img: "dumbbells", fig: "lateral", sets: 3, reps: [12,15], rest: 60, start: 8, inc: 2, perHand: true,
+  dblateral: { photo: "Side_Lateral_Raise", name: "Махи гантелями в сторони", type: "weight", img: "dumbbells", fig: "lateral", sets: 3, reps: [12,15], rest: 60, start: 8, inc: 2.5, perHand: true,
     muscles: "Середні дельти",
     steps: ["Легкий нахил уперед, лікті трохи зігнуті.", "Піднімай гантелі в сторони до рівня плечей, ведучи ліктями.", "Повільно опускай."],
     mistakes: ["Розгойдування", "Плечі до вух"], alt: "Махи на нижньому блоці", video: "dumbbell lateral raise form" },
@@ -93,7 +98,7 @@ window.EX = {
     steps: ["Готова EZ-штанга (вага на ній і є вагою в журналі).", "Лікті притиснуті, корпус нерухомий.", "Згинай до верху, повільно опускай майже до прямих рук.", "Одразу переходь до розгинань з канатом."],
     mistakes: ["Розгойдування корпусом", "Лікті йдуть уперед"], video: "ez bar curl form" },
 
-  dbpress: { photo: "Seated_Dumbbell_Press", name: "Жим гантелей сидячи", type: "weight", img: "adjbench", fig: "dbpress", sets: 3, reps: [8,10], rest: 90, start: 16, inc: 2, perHand: true,
+  dbpress: { photo: "Seated_Dumbbell_Press", name: "Жим гантелей сидячи", type: "weight", img: "adjbench", fig: "dbpress", sets: 3, reps: [8,10], rest: 90, start: 16, inc: 2.5, perHand: true,
     muscles: "Дельти, трицепс",
     steps: ["Спинка лави вертикально або на крок нижче.", "Гантелі на рівні вух, лікті трохи попереду корпусу.", "Вижми вгору, гантелі сходяться.", "Повільно опусти до рівня вух."],
     mistakes: ["Прогин у попереку", "Лікті розведені точно в сторони"], video: "seated dumbbell shoulder press" },
