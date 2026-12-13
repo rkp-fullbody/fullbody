@@ -281,8 +281,8 @@ function weekBar() {
 }
 function vToday() {
   const w = curWeek(), dow = new Date().getDay();
-  const todayDay = P.days.find(d => d.weekday === dow);
   const doneW = weekSessions(w).map(s => s.dayId);
+  const todayDay = P.days.find(d => !doneW.includes(d.id));
   let h = `<div class="row"><h1 class="sp">Full Body</h1><span class="pill">Цикл ${P.cycle}</span></div>
     <div class="mut sm">Тиждень ${w} з ${P.weeks}${w === P.deloadWeek ? " · розвантаження" : ""} · <span id="sync" class="sync">${syncText()}</span></div>${weekBar()}`;
   if (cycleOver()) h += `<div class="banner warn">Цикл ${P.cycle} завершено. Попроси Claude додати наступний цикл: дані з історії збережуться.</div>`;
@@ -291,15 +291,16 @@ function vToday() {
     const d = dayOf(S.active.dayId);
     h += `<div class="card today"><div class="row"><div class="sp"><h3>${esc(d.name)}</h3><div class="mut sm">Триває ${dur(Date.now() - S.active.startedAt)}</div></div><button class="btn pri" data-act="resume">Продовжити</button></div></div>`;
   } else {
+    const lastS = finished()[0];
+    const today = lastS && dayStart(lastS.startedAt).getTime() === dayStart(new Date()).getTime();
     let msg;
-    if (todayDay) msg = doneW.includes(todayDay.id) ? `Сьогоднішнє тренування (${todayDay.id}) вже зроблено 💪` : `Сьогодні за планом <b>${esc(todayDay.name)}</b>.`;
-    else if (dow === 2 || dow === 4) msg = "Сьогодні футбольне тренування. Зал за планом завтра.";
-    else if (dow === 5) msg = "Сьогодні відпочинок: завтра гра. Максимум прогулянка або розтяжка.";
-    else msg = "Сьогодні відпочинок після важкої суботи.";
+    if (!todayDay) msg = "Усі три тренування цього тижня зроблено 💪";
+    else if (today) msg = `Сьогодні вже було тренування. Наступне: <b>${esc(todayDay.name)}</b>.`;
+    else msg = `Наступне тренування: <b>${esc(todayDay.name)}</b>. ${esc(todayDay.when)}.`;
     h += `<div class="banner">${msg}</div>`;
   }
   h += `<div class="row" style="margin-top:14px"><h2 class="sp" style="margin:0">Цей тиждень</h2>${P.days.map(d => `<span class="pill ${doneW.includes(d.id) ? "ok" : ""}">${d.id} ${doneW.includes(d.id) ? "✓" : ""}</span>`).join(" ")}</div>`;
-  const order = [...P.days].sort((a, b) => ((a.weekday - dow + 7) % 7) - ((b.weekday - dow + 7) % 7));
+  const order = [...P.days].sort((a, b) => (doneW.includes(a.id) - doneW.includes(b.id)));
   order.forEach(d => {
     const last = finished().find(s => s.dayId === d.id);
     const isToday = todayDay && todayDay.id === d.id;
