@@ -1,6 +1,7 @@
 {
  "name": "Робочі ваги",
  "short_name": "Ваги",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
