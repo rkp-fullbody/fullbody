@@ -348,8 +348,19 @@ function plates(W, B) {
   const out = []; [25, 20, 15, 10, 5, 2.5, 1.25].forEach(p => { while (side >= p - 1e-9) { out.push(p); side -= p; } });
   return `: на кожен бік ${out.map(fmt).join(" + ")}`;
 }
+function ensureEntry(id) {
+  const a = S.active, ex = EX[id];
+  if (!a.entries) a.entries = {};
+  let e = a.entries[id];
+  if (ex.type === "cardio") { if (!e) e = a.entries[id] = { min: "", done: false, note: "" }; return e; }
+  if (!e || !Array.isArray(e.sets)) {
+    const n = planSets(ex, a.week), sg = suggest(ex, a.week);
+    e = a.entries[id] = { note: (e && e.note) || "", sets: Array.from({ length: n }, () => ({ w: sg ? sg.w : "", r: "", done: false })) };
+  }
+  return e;
+}
 function exCard(id) {
-  const ex = EX[id], a = S.active, e = a.entries[id], w = a.week;
+  const ex = EX[id], a = S.active, e = ensureEntry(id), w = a.week;
   const L = lastEntry(id, a.id);
   if (ex.type === "cardio") {
     return `<div class="ex" id="ex-${id}"><div class="top">${thumb(ex)}<div class="sp"><button class="ttl" data-act="info" data-ex="${id}">${esc(ex.name)}</button><div class="meta">${esc(ex.min)} хв</div></div></div>
@@ -385,7 +396,7 @@ function vWorkout() {
     <button class="btn ok sm" data-act="finish">Завершити</button></div></div>`;
   if (a.week === P.deloadWeek) h += `<div class="banner warn">Розвантажувальний тиждень: вдвічі менше підходів, без відмови.</div>`;
   h += `<div class="banner">${esc(d.note)}</div>`;
-  d.ex.forEach(id => { h += exCard(id); });
+  d.ex.forEach(id => { if (EX[id]) h += exCard(id); });
   h += `<div style="margin:18px 0"><button class="btn bad full" data-act="cancel">Скасувати тренування</button></div>`;
   return h;
 }
