@@ -225,7 +225,7 @@ function renderTrain(){
 function renderPicker(){
  const q=ui.pq.trim().toLowerCase(),inT=new Set(tNs(ui.tdate||today()));
  const gs=GR.map(g=>[g,M.filter(m=>m.g===g&&(!q||(m.name+' '+m.ex.join(' ')+' '+(m.tag||'')).toLowerCase().includes(q)||String(m.n)===q))]).filter(x=>x[1].length);
- $('plist').innerHTML=gs.length?gs.map(([g,ms])=>`<h3>${g}</h3>`+ms.map(m=>`<button class="pi${inT.has(m.n)?' in':''}" data-addn="${m.n}"><span class="pv">${m.svg}</span><span>${lab(m)}${esc(m.name)}</span></button>`).join('')).join(''):'<p class="empty-t">Нічого не знайшов.</p>';
+ $('plist').innerHTML=gs.length?gs.map(([g,ms])=>`<h3>${g}</h3>`+ms.map(m=>`<button class="pi${inT.has(m.n)?' in':''}" data-addn="${m.n}"><span class="pv">${m.svg}</span><span class="nm">${lab(m)}${esc(m.name)}</span></button>`).join('')).join(''):'<p class="empty-t">Нічого не знайшов.</p>';
 }
 function renderList(){
  const tr=ui.tab==='t';
@@ -335,7 +335,7 @@ function savePlan(){ls.set('il_plan',plan)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b||b.dataset.tab===ui.tab)return;ui.tab=b.dataset.tab;ui.open=null;ui.draft={};ui.picker=false;renderList();scrollTo(0,0)});
 function go(n){ui.tab='a';ui.g='Усі';ui.q='';$('q').value='';renderChips();ui.open=n;ui.draft={};renderList();$('m'+n)?.scrollIntoView({block:'start'})}
 $('list').addEventListener('click',e=>{
- if(e.target.id==='t-add'){ui.picker=!ui.picker;renderTrain();if(ui.picker)$('pq').focus();snap();return}
+ if(e.target.id==='t-add'){ui.picker=!ui.picker;renderTrain();snap();return}
  if(e.target.id==='t-today'){ui.tdate=today();ui.open=null;renderTrain();snap();return}
  const td=e.target.closest('[data-tdate]');if(td){ui.tdate=td.dataset.tdate;ui.open=null;ui.picker=false;renderTrain();scrollTo(0,0);snap();return}
  const pa=e.target.closest('[data-addn]');
